@@ -1,0 +1,1 @@
+Class-Path: lib/jlayer-1.0.1.jar lib/mp3agic-0.9.1.jar
