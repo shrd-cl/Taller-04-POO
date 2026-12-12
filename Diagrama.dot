@@ -1,0 +1,17 @@
+digraph UML {
+ graph [rankdir=BT,bgcolor="white",pad="0.25",label="SPOOtify — Diagrama de clases principales",labelloc=t,fontsize=20];
+ node [shape=record,fontname="Helvetica",fontsize=11]; edge [fontname="Helvetica",fontsize=9];
+ Audio [label="{dominio.Audio (abstracta)|titulo, autor, sonido, portada|aceptar(Visitante)\lduracion()\l}"];
+ Cancion [label="{dominio.Cancion|genero|aceptar()}"]; Episodio [label="{dominio.Episodio|numero|aceptar()}"];
+ Sistema [label="{«interface» sistema.Sistema|reproducir()\lplaylist()\lpausa()\lecualizar()\l}"];
+ SistemaImpl [label="{singleton.SistemaImpl «Singleton»|biblioteca, cola, clip|getInstancia()\lactualizar()\ldb()\l}"];
+ App [label="{app.App| |main()} "];
+ Ventana [label="{gui.Ventana|sistema|panelBiblioteca()\lpanelEQ()\l}"];
+ App -> Ventana;
+ FabricaAudio [label="{factory.FabricaAudio «Factory»|crear(linea)}"];
+ Visitante [label="{«interface» visitor.Visitante|visitar(Cancion)\lvisitar(Episodio)\l}"];
+ Estadisticas [label="{visitor.Estadisticas|canciones, podcasts|visitar()}"];
+ Estrategia [label="{«interface» strategy.Estrategia|procesar()\lbandas()\l}"];
+ Preset [label="{strategy.Preset|g, m, a|procesar()}"];
+ Cancion -> Audio [arrowhead=empty]; Episodio -> Audio [arrowhead=empty]; SistemaImpl -> Sistema [style=dashed,arrowhead=empty]; Estadisticas -> Visitante [style=dashed,arrowhead=empty]; Preset -> Estrategia [style=dashed,arrowhead=empty]; Ventana -> SistemaImpl; SistemaImpl -> Audio [label="biblioteca 0..*"]; SistemaImpl -> Estrategia; SistemaImpl -> FabricaAudio [style=dashed]; FabricaAudio -> Audio [style=dashed]; Audio -> Visitante [style=dashed]; SistemaImpl -> Estadisticas [style=dashed];
+}

@@ -1,0 +1,5 @@
+cancion;Neon Drive;Vice FM;Synthwave;sonidos/neon.wav;
+cancion;Sunset Boulevard;Vice FM;Electronic;sonidos/sunset.wav;
+cancion;Ocean Avenue;Vice FM;Ambient;sonidos/ocean.wav;
+podcast;Episodio 1;POO Radio;1;sonidos/episodio1.wav;
+podcast;Episodio 2;POO Radio;2;sonidos/episodio2.wav;
